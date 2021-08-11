@@ -106,9 +106,9 @@ import json
 
 base_url = 'https://alejandronq.pythonanywhere.com'
 
-data = json.loads(req.get(base_url + '/master').text)                #retrieves the whole 'data' dictionary
-game = json.loads(req.get(base_url + '/master/game').text)           #retrieves just the 'game' object
-board = json.loads(req.get(base_url + '/master/game/board').text)    #retrieves even more specific items
+data = json.loads(req.get(base_url + '/data').text)                #retrieves the whole data dictionary
+game = json.loads(req.get(base_url + '/data/game').text)           #retrieves just the data.game object
+board = json.loads(req.get(base_url + '/data/game/board').text)    #retrieves just the data.game.board array
 
 #NOT CURRENTLY SUPPORTED
 player = json.loads(req.get(base_url + '/player').text)              #retrieves whichever player you have been assigned to
