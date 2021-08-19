@@ -3,48 +3,77 @@ SNAKE_AI uses a [RESTful](https://en.wikipedia.org/wiki/Representational_state_t
 
 ## Structure:
 Game data is handled as a [JSON](https://en.wikipedia.org/wiki/JSON) [object](https://en.wikipedia.org/wiki/Associative_array) according the following structure:
+```
+[L] games                                 │
+ └─[C] (Game)                             │
+    ├─[S] name                            │
+    ├─[I] max_players                     │
+    ├─[C] data                            │         DATA TYPE CHEATSHEET:
+    │  ├─[I] height                       │
+    │  ├─[I] width                        │         [L] -> Array (list)
+    │  └─[L] board                        │         [C] -> Composite object (dict)
+    │     └─[L]                           │         [S] -> String
+    │        └─[I]                        │         [I] -> Integer
+    ├─[L] players                         │         [B] -> Boolean
+    │  └─[C] (Player)                     |
+    │     ├─[I] id                        │
+    │     ├─[I] x                         │
+    │     ├─[I] y                         │
+    │     ├─[B] alive                     │
+    │     ├─[I] dir                       │
+    │     ├─[I] prevdir                   │
+    │     └─[I] score                     │
+    └─[L] food                            │
+       └─[C] (Food)                       │
+          ├─[I] id                        │
+          ├─[I] x                         │
+          ├─[I] y                         │
+          └─[I] value                     │
+```
 
-```javascript
-data = {
-    'game':{
-        'height': 16, 
-        'width': 16,  
-        'board': []   
+```python
+{
+  "name": "dummy",
+  "max_players": 2,
+  "data": {
+    "game": {
+      "height": 16,
+      "width": 16,
+      "board": [
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      ]
     },
-    'players':[
-        {
-            'id': 0,
-            'x': 2,       
-            'y': 2,       
-            'score': 4,   
-            'dir': 4,     
-            'prevdir': 4, 
-            'alive': True 
-        },
-        {
-            'id': 1,
-            'x': 13,      
-            'y': 13,      
-            'score': 4,   
-            'dir': 3,     
-            'prevdir': 3, 
-            'alive': True 
-        }
-    ],
-    'food':[
-        {
-            'id': 0,
-            'x': 6,
-            'y': 6,
-            'value': 1
-        },
-        {
-            'id': 1,    
-            'x': 9,
-            'y': 9,
-            'value': 1 
-        }
+    "players": [],
+    "food": [
+      {
+        "id": 0,
+        "x": 6,
+        "y": 6,
+        "value": 1
+      },
+      {
+        "id": 1,
+        "x": 10,
+        "y": 10,
+        "value": 1
+      }
     ]
+  }
 }
 ```
 
