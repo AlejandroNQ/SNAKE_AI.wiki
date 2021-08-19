@@ -103,7 +103,7 @@ If there is only one active game with name "dummy" at capacity (1/2) the request
 ### `/game/new/<name>/<max_players>`
 *GET only.*
 
-Will create a new instance of `Game` in `games` with name `<name>` with `<max_players>` player slots available. Will return an error if the name is already taken. However, on success, it will return a link to [join](https://github.com/AlejandroNQ/SNAKE_AI/wiki/Game/_edit#gamejoinname) the newly created game.
+Will create a new instance of `Game` in `games` with name `<name>` with `<max_players>` player slots available. Will return an error if the name is already taken. However, on success, it will return a link to [join](https://github.com/AlejandroNQ/SNAKE_AI/wiki/Game#gamejoinname) the newly created game.
 
 ### `/game/remove/<name>`
 *GET only. Admin only.*
