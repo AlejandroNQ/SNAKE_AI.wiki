@@ -1,80 +1,39 @@
-## The API:
+# The API:
 SNAKE_AI uses a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) web API which can be accessed from anywhere, making it language independent.
 
 ## Structure:
 Game data is handled as a [JSON](https://en.wikipedia.org/wiki/JSON) [object](https://en.wikipedia.org/wiki/Associative_array) according the following structure:
 ```
-[L] games                                 │
- └─[C] (Game)                             │
-    ├─[S] name                            │
-    ├─[I] max_players                     │
-    ├─[C] data                            │         DATA TYPE CHEATSHEET:
-    │  ├─[I] height                       │
-    │  ├─[I] width                        │         [L] -> Array (list)
-    │  └─[L] board                        │         [C] -> Composite object (dict)
-    │     └─[L]                           │         [S] -> String
-    │        └─[I]                        │         [I] -> Integer
-    ├─[L] players                         │         [B] -> Boolean
-    │  └─[C] (Player)                     |
-    │     ├─[I] id                        │
-    │     ├─[I] x                         │
-    │     ├─[I] y                         │
-    │     ├─[B] alive                     │
-    │     ├─[I] dir                       │
-    │     ├─[I] prevdir                   │
-    │     └─[I] score                     │
-    └─[L] food                            │
-       └─[C] (Food)                       │
-          ├─[I] id                        │
-          ├─[I] x                         │
-          ├─[I] y                         │
-          └─[I] value                     │
-```
+   API DATA STRUCTURE (JSON)
 
-```python
-{
-  "name": "dummy",
-  "max_players": 2,
-  "data": {
-    "game": {
-      "height": 16,
-      "width": 16,
-      "board": [
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-      ]
-    },
-    "players": [],
-    "food": [
-      {
-        "id": 0,
-        "x": 6,
-        "y": 6,
-        "value": 1
-      },
-      {
-        "id": 1,
-        "x": 10,
-        "y": 10,
-        "value": 1
-      }
-    ]
-  }
-}
+  [L] games                         │		DATA TYPE CHEATSHEET:
+   └─[C] (Game)                     │
+      ├─[S] name                    │		 [L] -> Array (list)
+      ├─[I] max_players             │		 [C] -> Composite object (dict)
+      ├─[I] max_food                │		 [S] -> String
+      ├─[L] users                   │		 [I] -> Integer
+      │  └─[S] (ip)                 │		 [B] -> Boolean
+      └─[C] data                    │
+         ├─[I] height               │
+         ├─[I] width                │
+         ├─[L] board                │
+         │  └─[L]                   │
+         │     └─[I]                │
+         ├─[L] players              │
+         │  └─[C] (Player)          │
+         │     ├─[I] id             │
+         │     ├─[I] x              │
+         │     ├─[I] y              │
+         │     ├─[B] alive          │
+         │     ├─[I] dir            │
+         │     ├─[I] prevdir        │
+         │     └─[I] score          │
+         └─[L] food                 │
+            └─[C] (Food)            │
+               ├─[I] id             │
+               ├─[I] x              │
+               ├─[I] y              │
+               └─[I] value          │
 ```
 
 while most of these keys are pretty self-explanatory, there are some details worth mentioning:
