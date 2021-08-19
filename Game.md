@@ -1,6 +1,6 @@
 # Game
 
-A game is an instance of the class Game described below.
+A game is an instance of the class `Game` described below.
 
 ## Attributes
 ```
@@ -36,7 +36,7 @@ A game is an instance of the class Game described below.
 
 Although most of these keys are pretty self-explanatory, there are a few worthy of further explanation:
 ### Board:
-`game.board` is the main source of information about the game state in any given moment. It is an array of `game.height` arrays (python lists again) of length `game.width` integers which contains both the [food] and all the [snakes]. A typical board may look something like this:
+`game.board` is the main source of information about the game state at any given moment. It is an array of `game.height` arrays (python lists again) of length `game.width` integers which contains both the [food] and all the [snakes]. A typical board may look something like this:
 ```
                   actual int values                                 graphic representation (console GUI)
 
@@ -74,11 +74,12 @@ For any given player, all slots in its snake are [congruent](https://en.wikipedi
 
 
 ## Methods
+While all of these methods can be accessed via web, most of them are intended to be used exclusively through the [Client GUI](https://github.com/AlejandroNQ/SNAKE_AI/wiki/Client-APP)
 
 ### `/game/list`
 *GET only.*
 
-Will return a JSON list containig all active games following this structure:
+Will return a JSON list containing all active games following this structure:
 ```
   [L]
    └─[C]
@@ -102,7 +103,7 @@ If there is only one active game with name "dummy" at capacity (1/2) the request
 ### `/game/new/<name>/<max_players>`
 *GET only.*
 
-Will create a new game with name `<name>` with `<max_players>` player slots avaliable. Will return error if the name is already taken. However, on succes it will return a link to [join]() the newly created game.
+Will create a new instance of `Game` in `games` with name `<name>` with `<max_players>` player slots available. Will return an error if the name is already taken. However, on success, it will return a link to [join](https://github.com/AlejandroNQ/SNAKE_AI/wiki/Game/_edit#gamejoinname) the newly created game.
 
 ### `/game/remove/<name>`
 *GET only. Admin only.*
@@ -117,7 +118,7 @@ Will include you in the selected game and notify internally that you are now par
 ### `/game/leave`
 *GET only.*
 
-Automatically levaes whatever game you are on. Will return error if you are no part of any game.
+Automatically leaves whatever game you are on. Will return error if you are no part of any game.
 
 ### `/game/<name>/<path>`
 #### GET
