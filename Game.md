@@ -1,8 +1,8 @@
 # Game
 
-A game is an instance of the class Game described below
+A game is an instance of the class Game described below.
 
-## Structure
+## Attributes
 ```
    [C] (Game)                     │
     ├─[S] name                    │		 [L] -> Array (list)
