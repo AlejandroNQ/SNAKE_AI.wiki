@@ -5,7 +5,6 @@ SNAKE_AI uses a [RESTful](https://en.wikipedia.org/wiki/Representational_state_t
 Game data is handled as a [JSON](https://en.wikipedia.org/wiki/JSON) [object](https://en.wikipedia.org/wiki/Associative_array) according the following structure:
 ```
    API DATA STRUCTURE (JSON)
-
   [L] games                         │		DATA TYPE CHEATSHEET:
    └─[C] (Game)                     │
       ├─[S] name                    │		 [L] -> Array (list)
@@ -14,11 +13,12 @@ Game data is handled as a [JSON](https://en.wikipedia.org/wiki/JSON) [object](ht
       ├─[L] users                   │		 [I] -> Integer
       │  └─[S] (ip)                 │		 [B] -> Boolean
       └─[C] data                    │
-         ├─[I] height               │
-         ├─[I] width                │
-         ├─[L] board                │
-         │  └─[L]                   │
-         │     └─[I]                │
+         ├─[C] game                 │
+         │  ├─[I] height            │
+         │  ├─[I] width             │
+         │  └─[L] board             │
+         │     └─[L]                │
+         │        └─[I]             │
          ├─[L] players              │
          │  └─[C] (Player)          │
          │     ├─[I] id             │
