@@ -14,6 +14,7 @@ Game data is handled as a [JSON](https://en.wikipedia.org/wiki/JSON) [object](ht
       │  └─[S] (ip)                 │		 [B] -> Boolean
       └─[C] data                    │
          ├─[C] game                 │
+         │  ├─[B] ongoing           │
          │  ├─[I] height            │
          │  ├─[I] width             │
          │  └─[L] board             │
